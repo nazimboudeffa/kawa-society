@@ -1,4 +1,4 @@
-# CTF — challenges liés à mes projets
+# Kawa Society — CTF d'apprentissage
 
 CTF d'apprentissage, ouvert toute l'année (pas juste un week-end).
 Plateforme CTFd et challenges inspirés de mes projets (Social140, The Libre Book),
