@@ -1,0 +1,64 @@
+# Kawa Society — déploiement Dokploy en une seule application Compose.
+# Variables à définir dans Dokploy (jamais dans le repo) :
+#   SECRET_KEY, DB_PASSWORD, DB_ROOT_PASSWORD, FLAG_XSS_01
+#   DOMAIN_CTF (ex. ctf.codewithadu.de), DOMAIN_XSS_01 (ex. xss01.codewithadu.de)
+services:
+  ctfd:
+    image: ctfd/ctfd:latest
+    restart: unless-stopped
+    environment:
+      - SECRET_KEY=${SECRET_KEY}
+      - DATABASE_URL=mysql+pymysql://ctfd:${DB_PASSWORD}@db/ctfd
+      - REDIS_URL=redis://cache:6379
+      - UPLOAD_FOLDER=/var/uploads
+      - LOG_FOLDER=/var/log/CTFd
+      - WORKERS=2
+    volumes:
+      - ctfd-uploads:/var/uploads
+      - ctfd-logs:/var/log/CTFd
+    depends_on:
+      - db
+      - cache
+    expose:
+      - "8000"
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.kawa-ctfd.rule=Host(`${DOMAIN_CTF:-ctf.codewithadu.de}`)
+      - traefik.http.routers.kawa-ctfd.entrypoints=websecure
+      - traefik.http.routers.kawa-ctfd.tls.certresolver=letsencrypt
+      - traefik.http.services.kawa-ctfd.loadbalancer.server.port=8000
+
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      - MARIADB_DATABASE=ctfd
+      - MARIADB_USER=ctfd
+      - MARIADB_PASSWORD=${DB_PASSWORD}
+      - MARIADB_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
+    volumes:
+      - ctfd-db:/var/lib/mysql
+
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  xss-01:
+    build: ./challenges/xss/01-bio-non-echappee
+    restart: unless-stopped
+    environment:
+      - FLAG=${FLAG_XSS_01}
+      - PORT=3000
+    expose:
+      - "3000"
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.kawa-xss-01.rule=Host(`${DOMAIN_XSS_01:-xss01.codewithadu.de}`)
+      - traefik.http.routers.kawa-xss-01.entrypoints=websecure
+      - traefik.http.routers.kawa-xss-01.tls.certresolver=letsencrypt
+      - traefik.http.services.kawa-xss-01.loadbalancer.server.port=3000
+
+volumes:
+  ctfd-uploads:
+  ctfd-logs:
+  ctfd-db:
