@@ -21,6 +21,9 @@ services:
       - cache
     expose:
       - "8000"
+    networks:
+      - default
+      - dokploy-network
     labels:
       - traefik.enable=true
       - traefik.http.routers.kawa-ctfd.rule=Host(`${DOMAIN_CTF:-kawasociety.codewithadu.de}`)
@@ -51,12 +54,19 @@ services:
       - PORT=3000
     expose:
       - "3000"
+    networks:
+      - default
+      - dokploy-network
     labels:
       - traefik.enable=true
       - traefik.http.routers.kawa-xss-01.rule=Host(`${DOMAIN_XSS_01:-xss01.codewithadu.de}`)
       - traefik.http.routers.kawa-xss-01.entrypoints=websecure
       - traefik.http.routers.kawa-xss-01.tls.certresolver=letsencrypt
       - traefik.http.services.kawa-xss-01.loadbalancer.server.port=3000
+
+networks:
+  dokploy-network:
+    external: true
 
 volumes:
   ctfd-uploads:
