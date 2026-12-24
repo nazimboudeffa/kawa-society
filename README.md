@@ -10,7 +10,8 @@ Un éventuel CTF privé sera basé sur ces challenges, avec des variantes.
 
 ## Structure
 
-- `docker-compose.yml` — déploiement Dokploy : CTFd + MariaDB + Redis + challenges
+- `docker-compose.yml` — déploiement Dokploy : site eFrance + CTFd + MariaDB + Redis + challenges
+- `site/` — vitrine efrance.net, site de démarches fictif, sans faille
 - `DEPLOY.md` — guide de déploiement
 - `challenges/xss/` — challenges XSS
 - `challenges/nextjs/` — challenges failles Next.js
@@ -44,6 +45,8 @@ par ligne au format `NOM=valeur`, puis enregistrer et redéployer
 - `FLAG_XSS_01` : le flag réel du challenge XSS 01, format `FLAG{...}`.
   La même valeur doit être collée dans le champ flag du challenge dans CTFd.
   Sans cette variable, le challenge retombe sur le flag factice public.
+- `DOMAIN_SITE` : domaine de la vitrine eFrance
+  (défaut dans le compose : `efrance.net`, `www.` redirigé vers la racine).
 - `DOMAIN_CTF` : domaine de CTFd
   (défaut dans le compose : `kawasociety.efrance.net`).
 - `DOMAIN_XSS_01` : domaine du challenge XSS 01

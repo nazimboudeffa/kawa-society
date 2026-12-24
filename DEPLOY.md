@@ -1,7 +1,8 @@
 # Déployer Kawa Society sur Dokploy (automatique)
 
-Une seule application Docker Compose à la racine du repo : CTFd + MariaDB + Redis
-+ chaque challenge. Un push sur `main` redéploie tout.
+Une seule application Docker Compose à la racine du repo : vitrine eFrance
+(`site/`, nginx statique) + CTFd + MariaDB + Redis + chaque challenge.
+Un push sur `main` redéploie tout.
 
 ## Première fois
 
@@ -11,8 +12,10 @@ Une seule application Docker Compose à la racine du repo : CTFd + MariaDB + Red
    - `SECRET_KEY` : aléatoire long (`head -c 64 /dev/urandom | base64`)
    - `DB_PASSWORD`, `DB_ROOT_PASSWORD` : mots de passe forts, uniques
    - `FLAG_XSS_01` : le flag réel du challenge XSS 01, format `FLAG{...}`
-   - `DOMAIN_CTF`, `DOMAIN_XSS_01` : domaines (défauts dans le compose)
-3. DNS : enregistrements A des domaines vers l'IP du VPS.
+   - `DOMAIN_SITE`, `DOMAIN_CTF`, `DOMAIN_XSS_01` : domaines (défauts dans le compose)
+3. DNS : enregistrements A des domaines vers l'IP du VPS,
+   racine `efrance.net` et `www.efrance.net` compris
+   (www est redirigé vers la racine par Traefik).
 4. Activer le déploiement automatique : Dokploy → application → Auto Deploy
    (webhook GitHub). Chaque push sur `main` redéploie.
 5. Deploy, ouvrir le domaine CTFd, créer le compte admin.
