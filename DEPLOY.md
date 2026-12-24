@@ -5,7 +5,7 @@ Une seule application Docker Compose à la racine du repo : CTFd + MariaDB + Red
 
 ## Première fois
 
-1. Dokploy → Create Application → Docker Compose → GitHub `nazimboudeffa/kawa-society`,
+1. Dokploy → Create Application → Docker Compose → GitHub `nazimboudeffa/kawasociety`,
    branche `main`, chemin du compose : `docker-compose.yml` (racine).
 2. Variables d'environnement dans Dokploy :
    - `SECRET_KEY` : aléatoire long (`head -c 64 /dev/urandom | base64`)
