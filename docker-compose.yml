@@ -1,7 +1,7 @@
 # Kawa Society — déploiement Dokploy en une seule application Compose.
 # Variables à définir dans Dokploy (jamais dans le repo) :
 #   SECRET_KEY, DB_PASSWORD, DB_ROOT_PASSWORD, FLAG_XSS_01
-#   DOMAIN_CTF (ex. kawasociety.codewithadu.de), DOMAIN_XSS_01 (ex. xss01.codewithadu.de)
+#   DOMAIN_CTF (ex. kawasociety.efrance.net), DOMAIN_XSS_01 (ex. xss01.codewithadu.de)
 services:
   ctfd:
     image: ctfd/ctfd:latest
@@ -26,7 +26,7 @@ services:
       - dokploy-network
     labels:
       - traefik.enable=true
-      - traefik.http.routers.kawa-ctfd.rule=Host(`${DOMAIN_CTF:-kawasociety.codewithadu.de}`)
+      - traefik.http.routers.kawa-ctfd.rule=Host(`${DOMAIN_CTF:-kawasociety.efrance.net}`)
       - traefik.http.routers.kawa-ctfd.entrypoints=websecure
       - traefik.http.routers.kawa-ctfd.tls.certresolver=letsencrypt
       - traefik.http.services.kawa-ctfd.loadbalancer.server.port=8000

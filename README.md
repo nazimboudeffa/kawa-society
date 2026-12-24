@@ -10,7 +10,8 @@ Un éventuel CTF privé sera basé sur ces challenges, avec des variantes.
 
 ## Structure
 
-- `ctfd/` — déploiement de la plateforme CTFd (Docker Compose : CTFd + MariaDB + Redis)
+- `docker-compose.yml` — déploiement Dokploy : CTFd + MariaDB + Redis + challenges
+- `DEPLOY.md` — guide de déploiement
 - `challenges/xss/` — challenges XSS
 - `challenges/nextjs/` — challenges failles Next.js
 
