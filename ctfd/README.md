@@ -4,7 +4,7 @@
 2. Définir les variables d'environnement dans Dokploy :
    - `SECRET_KEY` : valeur aléatoire longue (ex. `head -c 64 /dev/urandom | base64`)
    - `DB_PASSWORD`, `DB_ROOT_PASSWORD` : mots de passe forts, uniques.
-3. Ajouter le domaine (ex. `ctf.codewithadu.de`) dans Dokploy, port 8000, HTTPS activé.
+3. Ajouter le domaine (ex. `kawasociety.codewithadu.de`) dans Dokploy, port 8000, HTTPS activé.
 4. Déployer, ouvrir le domaine, créer le compte admin au premier accès.
 5. Ajouter les challenges : panneau admin → Challenges → +, avec la fiche `challenge.md`
    de chaque challenge. Le flag réel se colle là, jamais dans le repo.
