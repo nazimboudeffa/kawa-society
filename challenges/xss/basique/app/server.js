@@ -6,9 +6,9 @@ const { URL } = require("url");
 const crypto = require("crypto");
 
 const FLAGS = {
-  1: process.env.FLAG_1 || "FLAG{exemple_niveau_1}",
-  2: process.env.FLAG_2 || "FLAG{exemple_niveau_2}",
-  3: process.env.FLAG_3 || "FLAG{exemple_niveau_3}",
+  reflet: process.env.FLAG_REFLET || "KAWA{exemple_reflet}",
+  attribut: process.env.FLAG_ATTRIBUT || "KAWA{exemple_attribut}",
+  lien: process.env.FLAG_LIEN || "KAWA{exemple_lien}",
 };
 const PORT = process.env.PORT || 3000;
 const TTL_MS = 60 * 60 * 1000;

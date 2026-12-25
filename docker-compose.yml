@@ -91,9 +91,9 @@ services:
     build: ./challenges/xss/basique
     restart: unless-stopped
     environment:
-      - FLAG_1=${FLAG_REFLET}
-      - FLAG_2=${FLAG_ATTRIBUT}
-      - FLAG_3=${FLAG_LIEN}
+      - FLAG_REFLET=${FLAG_REFLET}
+      - FLAG_ATTRIBUT=${FLAG_ATTRIBUT}
+      - FLAG_LIEN=${FLAG_LIEN}
       - PORT=3000
     expose:
       - "3000"
