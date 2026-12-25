@@ -5,7 +5,7 @@ services:
     build: .
     restart: unless-stopped
     environment:
-      - FLAG=${FLAG}
+      - FLAG_BIO=${FLAG_BIO:-KAWA{exemple_bio}}
       - PORT=3000
     expose:
       - "3000"
