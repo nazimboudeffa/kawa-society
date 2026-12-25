@@ -5,7 +5,7 @@ const http = require("http");
 const { URL } = require("url");
 const crypto = require("crypto");
 
-const FLAG = process.env.FLAG || "FLAG{exemple_factice}";
+const FLAG = process.env.FLAG_BIO || "KAWA{exemple_bio}";
 const PORT = process.env.PORT || 3000;
 
 // Base factice en mémoire, isolée par joueur : chaque visiteur a sa

@@ -73,7 +73,7 @@ services:
     build: ./challenges/xss/bio
     restart: unless-stopped
     environment:
-      - FLAG=${FLAG_BIO}
+      - FLAG_BIO=${FLAG_BIO}
       - PORT=3000
     expose:
       - "3000"
