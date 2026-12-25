@@ -51,14 +51,14 @@ const server = http.createServer(async (req, res) => {
     return res.end(page("Défis XSS", `
       <p>Trois petits XSS, du plus simple au moins simple. Ton espace est personnel.</p>
       <ol>
-        <li><a href="/niveau/1">Le reflet</a> — la recherche réaffiche ce que tu tapes.</li>
-        <li><a href="/niveau/2">L'attribut</a> — ton pseudo finit dans un attribut HTML.</li>
-        <li><a href="/niveau/3">Le lien</a> — ton site web devient un lien cliquable.</li>
+        <li><a href="/reflet">Le reflet</a> — la recherche réaffiche ce que tu tapes.</li>
+        <li><a href="/attribut">L'attribut</a> — ton pseudo finit dans un attribut HTML.</li>
+        <li><a href="/lien">Le lien</a> — ton site web devient un lien cliquable.</li>
       </ol>`));
   }
 
   // Niveau 1 : XSS réfléchi. FAILLE VOLONTAIRE : q réaffiché sans échappement.
-  if (url.pathname === "/niveau/1") {
+  if (url.pathname === "/reflet") {
     const q = url.searchParams.get("q") || "";
     if (q && alerte(q) && (/<script[\s>]/i.test(q) || /on\w+\s*=/i.test(q) || /<svg[\s>]/i.test(q) || /<img[^>]+onerror/i.test(q))) {
       return res.end(gagne(1));
@@ -66,7 +66,7 @@ const server = http.createServer(async (req, res) => {
     return res.end(page("Niveau 1 — Le reflet", `
       <h2>Niveau 1 — Le reflet</h2>
       <p>Objectif : faire exécuter une <code>alert()</code> dans cette page.</p>
-      <form method="get" action="/niveau/1">
+      <form method="get" action="/reflet">
         <label>Rechercher <input name="q" size="50"></label>
         <button>Chercher</button>
       </form>
@@ -74,7 +74,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Niveau 2 : sortie d'attribut. FAILLE VOLONTAIRE : pseudo dans value="..." sans échappement.
-  if (url.pathname === "/niveau/2") {
+  if (url.pathname === "/attribut") {
     const pseudo = url.searchParams.get("pseudo") || "";
     if (pseudo && alerte(pseudo) && /"\s*on\w+\s*=/i.test(pseudo)) {
       return res.end(gagne(2));
@@ -82,7 +82,7 @@ const server = http.createServer(async (req, res) => {
     return res.end(page("Niveau 2 — L'attribut", `
       <h2>Niveau 2 — L'attribut</h2>
       <p>Objectif : faire exécuter une <code>alert()</code>. Ton pseudo est rangé dans un attribut du champ ci-dessous… à toi d'en sortir.</p>
-      <form method="get" action="/niveau/2">
+      <form method="get" action="/attribut">
         <label>Pseudo <input name="pseudo" size="50" value="${pseudo}"></label>
         <button>Enregistrer</button>
       </form>
@@ -90,7 +90,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Niveau 3 : lien javascript:. FAILLE VOLONTAIRE : href sans contrôle du schéma.
-  if (url.pathname === "/niveau/3") {
+  if (url.pathname === "/lien") {
     const site = url.searchParams.get("site") || "";
     if (site && /^\s*javascript:/i.test(site) && alerte(site)) {
       return res.end(gagne(3));
@@ -98,7 +98,7 @@ const server = http.createServer(async (req, res) => {
     return res.end(page("Niveau 3 — Le lien", `
       <h2>Niveau 3 — Le lien</h2>
       <p>Objectif : faire exécuter une <code>alert()</code> au clic sur ton site web. Tous les liens ne commencent pas par https…</p>
-      <form method="get" action="/niveau/3">
+      <form method="get" action="/lien">
         <label>Ton site web <input name="site" size="50" placeholder="https://…"></label>
         <button>Enregistrer</button>
       </form>
