@@ -49,7 +49,7 @@ par ligne au format `NOM=valeur`, puis enregistrer et redéployer
   (défaut dans le compose : `efrance.net`, `www.` redirigé vers la racine).
 - `DOMAIN_CTF` : domaine de CTFd
   (défaut dans le compose : `kawasociety.efrance.net`).
-- `DOMAIN_XSS_01` : domaine du challenge XSS 01
+- `DOMAIN_BIO` : domaine du challenge Bio
   (défaut dans le compose : `bio.efrance.net`).
 
 Pour changer un domaine : créer d'abord l'enregistrement DNS A du nouveau

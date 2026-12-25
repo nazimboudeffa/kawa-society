@@ -12,7 +12,7 @@ Un push sur `main` redéploie tout.
    - `SECRET_KEY` : aléatoire long (`head -c 64 /dev/urandom | base64`)
    - `DB_PASSWORD`, `DB_ROOT_PASSWORD` : mots de passe forts, uniques
    - `FLAG_XSS_01` : le flag réel du challenge XSS 01, format `FLAG{...}`
-   - `DOMAIN_SITE`, `DOMAIN_CTF`, `DOMAIN_XSS_01` : domaines (défauts dans le compose)
+   - `DOMAIN_SITE`, `DOMAIN_CTF`, `DOMAIN_BIO` : domaines (défauts dans le compose)
 3. DNS : enregistrements A des domaines vers l'IP du VPS,
    racine `efrance.net` et `www.efrance.net` compris
    (www est redirigé vers la racine par Traefik).

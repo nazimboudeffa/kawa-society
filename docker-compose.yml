@@ -2,7 +2,7 @@
 # Variables à définir dans Dokploy (jamais dans le repo) :
 #   SECRET_KEY, DB_PASSWORD, DB_ROOT_PASSWORD, FLAG_XSS_01
 #   DOMAIN_SITE (ex. efrance.net), DOMAIN_CTF (ex. kawasociety.efrance.net),
-#   DOMAIN_XSS_01 (ex. bio.efrance.net)
+#   DOMAIN_BIO (ex. bio.efrance.net)
 services:
   site:
     build: ./site
@@ -82,7 +82,7 @@ services:
       - dokploy-network
     labels:
       - traefik.enable=true
-      - traefik.http.routers.kawa-xss-01.rule=Host(`${DOMAIN_XSS_01:-bio.efrance.net}`)
+      - traefik.http.routers.kawa-xss-01.rule=Host(`${DOMAIN_BIO:-bio.efrance.net}`)
       - traefik.http.routers.kawa-xss-01.entrypoints=websecure
       - traefik.http.routers.kawa-xss-01.tls.certresolver=letsencrypt
       - traefik.http.services.kawa-xss-01.loadbalancer.server.port=3000
@@ -102,7 +102,7 @@ services:
       - dokploy-network
     labels:
       - traefik.enable=true
-      - traefik.http.routers.kawa-xss-02-04.rule=Host(`${DOMAIN_XSS_02:-basique.efrance.net}`)
+      - traefik.http.routers.kawa-xss-02-04.rule=Host(`${DOMAIN_BASIQUE:-basique.efrance.net}`)
       - traefik.http.routers.kawa-xss-02-04.entrypoints=websecure
       - traefik.http.routers.kawa-xss-02-04.tls.certresolver=letsencrypt
       - traefik.http.services.kawa-xss-02-04.loadbalancer.server.port=3000
