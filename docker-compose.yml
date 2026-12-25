@@ -87,6 +87,26 @@ services:
       - traefik.http.routers.kawa-xss-01.tls.certresolver=letsencrypt
       - traefik.http.services.kawa-xss-01.loadbalancer.server.port=3000
 
+  xss-02-04:
+    build: ./challenges/xss/02-04-niveaux-simples
+    restart: unless-stopped
+    environment:
+      - FLAG_1=${FLAG_XSS_02}
+      - FLAG_2=${FLAG_XSS_03}
+      - FLAG_3=${FLAG_XSS_04}
+      - PORT=3000
+    expose:
+      - "3000"
+    networks:
+      - default
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.kawa-xss-02-04.rule=Host(`${DOMAIN_XSS_02:-xss02.efrance.net}`)
+      - traefik.http.routers.kawa-xss-02-04.entrypoints=websecure
+      - traefik.http.routers.kawa-xss-02-04.tls.certresolver=letsencrypt
+      - traefik.http.services.kawa-xss-02-04.loadbalancer.server.port=3000
+
 networks:
   dokploy-network:
     external: true

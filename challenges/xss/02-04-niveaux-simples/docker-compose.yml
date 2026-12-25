@@ -1,0 +1,11 @@
+services:
+  xss-02-04:
+    build: .
+    restart: unless-stopped
+    environment:
+      - FLAG_1=${FLAG_XSS_02:-FLAG{exemple_niveau_1}}
+      - FLAG_2=${FLAG_XSS_03:-FLAG{exemple_niveau_2}}
+      - FLAG_3=${FLAG_XSS_04:-FLAG{exemple_niveau_3}}
+      - PORT=3000
+    ports:
+      - "3000:3000"
