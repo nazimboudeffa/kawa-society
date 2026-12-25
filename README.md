@@ -50,7 +50,7 @@ par ligne au format `NOM=valeur`, puis enregistrer et redéployer
 - `DOMAIN_CTF` : domaine de CTFd
   (défaut dans le compose : `kawasociety.efrance.net`).
 - `DOMAIN_XSS_01` : domaine du challenge XSS 01
-  (défaut dans le compose : `xss01.efrance.net`).
+  (défaut dans le compose : `bio.efrance.net`).
 
 Pour changer un domaine : créer d'abord l'enregistrement DNS A du nouveau
 sous-domaine vers l'IP du VPS, mettre à jour la variable dans Dokploy,

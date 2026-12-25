@@ -4,7 +4,7 @@ Page d'accueil statique d'efrance.net : présentation d'un site de démarches
 en général, dans le style des sites publics français.
 
 Site fictif, sans lien avec l'administration, et sans faille : les challenges
-vulnérables vivent sur leurs sous-domaines (xss01.efrance.net, etc.).
+vulnérables vivent sur leurs sous-domaines (bio.efrance.net, etc.).
 Le bandeau annonce le CTF Kawa Society, ouvert toute l'année,
 sur kawasociety.efrance.net.
 
