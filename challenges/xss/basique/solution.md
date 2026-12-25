@@ -18,3 +18,16 @@ puis cliquer le lien.
 ## Le correctif, en vrai
 Échapper toute sortie HTML selon son contexte (texte, attribut, URL),
 et n'autoriser que les schémas http/https pour les liens.
+
+
+## Le HTML
+Message : `<input>` — la balise est affichée telle quelle, un champ apparaît.
+
+## Le textarea
+Signature : `</textarea><script>alert(1)</script>` — on ferme la zone de texte, puis le script s'exécute.
+
+## L'image
+Avatar : `x" onerror="alert(1)` — l'image casse, onerror s'exécute.
+
+## Le titre
+Recherche : `</title><script>alert(1)</script>` — on ferme le titre, puis le script s'exécute.

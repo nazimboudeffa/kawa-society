@@ -6,6 +6,10 @@ services:
       - FLAG_REFLET=${FLAG_REFLET:-KAWA{exemple_reflet}}
       - FLAG_ATTRIBUT=${FLAG_ATTRIBUT:-KAWA{exemple_attribut}}
       - FLAG_LIEN=${FLAG_LIEN:-KAWA{exemple_lien}}
+      - FLAG_HTML=${FLAG_HTML:-KAWA{exemple_html}}
+      - FLAG_TEXTAREA=${FLAG_TEXTAREA:-KAWA{exemple_textarea}}
+      - FLAG_IMAGE=${FLAG_IMAGE:-KAWA{exemple_image}}
+      - FLAG_TITRE=${FLAG_TITRE:-KAWA{exemple_titre}}
       - PORT=3000
     ports:
       - "3000:3000"

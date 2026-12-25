@@ -94,6 +94,10 @@ services:
       - FLAG_REFLET=${FLAG_REFLET}
       - FLAG_ATTRIBUT=${FLAG_ATTRIBUT}
       - FLAG_LIEN=${FLAG_LIEN}
+      - FLAG_HTML=${FLAG_HTML}
+      - FLAG_TEXTAREA=${FLAG_TEXTAREA}
+      - FLAG_IMAGE=${FLAG_IMAGE}
+      - FLAG_TITRE=${FLAG_TITRE}
       - PORT=3000
     expose:
       - "3000"
