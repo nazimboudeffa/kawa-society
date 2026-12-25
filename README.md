@@ -42,7 +42,7 @@ par ligne au format `NOM=valeur`, puis enregistrer et redéployer
   Attention : une fois la base créée, les changer ici ne change pas le mot de
   passe dans la base, ça casse juste la connexion. Les définir une fois,
   au premier déploiement, et ne plus y toucher.
-- `FLAG_XSS_01` : le flag réel du challenge XSS 01, format `FLAG{...}`.
+- `FLAG_BIO` : le flag réel du challenge Bio, format `KAWA{...}`.
   La même valeur doit être collée dans le champ flag du challenge dans CTFd.
   Sans cette variable, le challenge retombe sur le flag factice public.
 - `DOMAIN_SITE` : domaine de la vitrine eFrance

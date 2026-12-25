@@ -1,0 +1,11 @@
+services:
+  basique:
+    build: .
+    restart: unless-stopped
+    environment:
+      - FLAG_1=${FLAG_REFLET:-FLAG{exemple_niveau_1}}
+      - FLAG_2=${FLAG_ATTRIBUT:-FLAG{exemple_niveau_2}}
+      - FLAG_3=${FLAG_LIEN:-FLAG{exemple_niveau_3}}
+      - PORT=3000
+    ports:
+      - "3000:3000"

@@ -1,6 +1,6 @@
 # Kawa Society — déploiement Dokploy en une seule application Compose.
 # Variables à définir dans Dokploy (jamais dans le repo) :
-#   SECRET_KEY, DB_PASSWORD, DB_ROOT_PASSWORD, FLAG_XSS_01
+#   SECRET_KEY, DB_PASSWORD, DB_ROOT_PASSWORD, FLAG_BIO
 #   DOMAIN_SITE (ex. efrance.net), DOMAIN_CTF (ex. kawasociety.efrance.net),
 #   DOMAIN_BIO (ex. bio.efrance.net)
 services:
@@ -70,10 +70,10 @@ services:
     restart: unless-stopped
 
   bio:
-    build: ./challenges/xss/bio-non-echappee
+    build: ./challenges/xss/bio
     restart: unless-stopped
     environment:
-      - FLAG=${FLAG_XSS_01}
+      - FLAG=${FLAG_BIO}
       - PORT=3000
     expose:
       - "3000"
@@ -88,12 +88,12 @@ services:
       - traefik.http.services.kawa-bio.loadbalancer.server.port=3000
 
   basique:
-    build: ./challenges/xss/niveaux-simples
+    build: ./challenges/xss/basique
     restart: unless-stopped
     environment:
-      - FLAG_1=${FLAG_XSS_02}
-      - FLAG_2=${FLAG_XSS_03}
-      - FLAG_3=${FLAG_XSS_04}
+      - FLAG_1=${FLAG_REFLET}
+      - FLAG_2=${FLAG_ATTRIBUT}
+      - FLAG_3=${FLAG_LIEN}
       - PORT=3000
     expose:
       - "3000"
