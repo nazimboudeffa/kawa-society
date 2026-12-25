@@ -1,6 +1,0 @@
-{
-  "name": "xss-01-bio-non-echappee",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": { "start": "node server.js" }
-}
