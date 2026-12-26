@@ -39,7 +39,7 @@ function page(title, body) {
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <title>${title}</title></head><body>
 <h1>Mini140 — défis XSS</h1>${body}
-<p><a href="/">Tous les défis</a></p></body></html>`;
+<p><a href="/">Tous les défis du sous domaine basique</a></p></body></html>`;
 }
 function gagne(niveau) {
   return page("Bravo", `<h2>Niveau ${niveau} réussi 🎉</h2><p>Ton flag : <code>${FLAGS[niveau]}</code></p>`);
