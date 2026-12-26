@@ -1,0 +1,1 @@
+export async function POST(req){const body=await req.json();const flag=process.env.FLAG_PROFIL||"KAWA{exemple_profil}";if(body.id===1){return Response.json({ok:true,message:"Profil de l'admin modifié. "+flag});}return Response.json({ok:true,message:"Profil "+body.id+" modifié : "+(body.nom||"")});}

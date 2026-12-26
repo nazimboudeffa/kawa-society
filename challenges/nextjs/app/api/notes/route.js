@@ -1,0 +1,1 @@
+export async function GET(){const flag=process.env.FLAG_NOTES||"KAWA{exemple_notes}";return Response.json([{auteur:"toi",texte:"Penser à acheter du café."},{auteur:"toi",texte:"Relire les règles du CTF."},{auteur:"admin",texte:"Note privée de l'admin : "+flag}]);}

@@ -1,0 +1,3 @@
+"use client";
+import {useState} from "react";
+export default function Profil(){const[resultat,setResultat]=useState(null);async function modifier(){const r=await fetch("/api/profil",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:2,nom:"Joueur"})});setResultat(await r.json());}return(<main><h2>Niveau 2 — Le profil</h2><p>Tu es le joueur n°2. Modifie ton profil en un clic, l'application fait confiance à l'id envoyé.</p><button onClick={modifier}>Modifier mon profil</button>{resultat&&<pre>{JSON.stringify(resultat,null,2)}</pre>}<p><a href="/">Tous les défis Next.js</a></p></main>);}

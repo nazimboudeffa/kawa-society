@@ -111,6 +111,24 @@ services:
       - traefik.http.routers.kawa-basique.tls.certresolver=letsencrypt
       - traefik.http.services.kawa-basique.loadbalancer.server.port=3000
 
+  next:
+    build: ./challenges/nextjs
+    restart: unless-stopped
+    environment:
+      - FLAG_NOTES=${FLAG_NOTES}
+      - FLAG_PROFIL=${FLAG_PROFIL}
+    expose:
+      - "3000"
+    networks:
+      - default
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.kawa-next.rule=Host(`${DOMAIN_NEXT:-next.efrance.net}`)
+      - traefik.http.routers.kawa-next.entrypoints=websecure
+      - traefik.http.routers.kawa-next.tls.certresolver=letsencrypt
+      - traefik.http.services.kawa-next.loadbalancer.server.port=3000
+
 networks:
   dokploy-network:
     external: true

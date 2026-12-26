@@ -1,0 +1,8 @@
+services:
+  next:
+    build: .
+    environment:
+      - FLAG_NOTES=${FLAG_NOTES}
+      - FLAG_PROFIL=${FLAG_PROFIL}
+    ports:
+      - "3000:3000"
