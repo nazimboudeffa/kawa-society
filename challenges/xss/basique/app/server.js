@@ -55,13 +55,13 @@ const server = http.createServer(async (req, res) => {
     return res.end(page("Défis XSS", `
       <p>Des petits XSS basiques, du plus simple au moins simple. Ton espace est personnel.</p>
       <ol>
-        <li><a href="/reflet">Le reflet</a> — la recherche réaffiche ce que tu tapes.</li>
-        <li><a href="/attribut">L'attribut</a> — ton pseudo finit dans un attribut HTML.</li>
-        <li><a href="/lien">Le lien</a> — ton site web devient un lien cliquable.</li>
-        <li><a href="/html">Le HTML</a> — ton message accepte les balises.</li>
-        <li><a href="/textarea">Le textarea</a> — ta signature est rangée dans une zone de texte.</li>
-        <li><a href="/image">L'image</a> — l'adresse de ton avatar n'est pas vérifiée.</li>
-        <li><a href="/titre">Le titre</a> — le titre de la page répète ta recherche.</li>
+        <li><a href="/html">Niveau 1 — Le HTML</a> — ton message accepte les balises.</li>
+        <li><a href="/reflet">Niveau 2 — Le reflet</a> — la recherche réaffiche ce que tu tapes.</li>
+        <li><a href="/attribut">Niveau 3 — L'attribut</a> — ton pseudo finit dans un attribut HTML.</li>
+        <li><a href="/lien">Niveau 4 — Le lien</a> — ton site web devient un lien cliquable.</li>
+        <li><a href="/image">Niveau 5 — L'image</a> — l'adresse de ton avatar n'est pas vérifiée.</li>
+        <li><a href="/textarea">Niveau 6 — Le textarea</a> — ta signature est rangée dans une zone de texte.</li>
+        <li><a href="/titre">Niveau 7 — Le titre</a> — le titre de la page répète ta recherche.</li>
       </ol>`));
   }
 
@@ -71,8 +71,8 @@ const server = http.createServer(async (req, res) => {
     if (q && alerte(q) && (/<script[\s>]/i.test(q) || /on\w+\s*=/i.test(q) || /<svg[\s>]/i.test(q) || /<img[^>]+onerror/i.test(q))) {
       return res.end(gagne("reflet"));
     }
-    return res.end(page("Niveau 1 — Le reflet", `
-      <h2>Niveau 1 — Le reflet</h2>
+    return res.end(page("Niveau 2 — Le reflet", `
+      <h2>Niveau 2 — Le reflet</h2>
       <p>Objectif : faire exécuter une <code>alert()</code> dans cette page.</p>
       <form method="get" action="/reflet">
         <label>Rechercher <input name="q" size="50"></label>
@@ -87,8 +87,8 @@ const server = http.createServer(async (req, res) => {
     if (pseudo && alerte(pseudo) && /"\s*on\w+\s*=/i.test(pseudo)) {
       return res.end(gagne("attribut"));
     }
-    return res.end(page("Niveau 2 — L'attribut", `
-      <h2>Niveau 2 — L'attribut</h2>
+    return res.end(page("Niveau 3 — L'attribut", `
+      <h2>Niveau 3 — L'attribut</h2>
       <p>Objectif : faire exécuter une <code>alert()</code>. Ton pseudo est rangé dans un attribut du champ ci-dessous… à toi d'en sortir.</p>
       <form method="get" action="/attribut">
         <label>Pseudo <input name="pseudo" size="50" value="${pseudo}"></label>
@@ -103,8 +103,8 @@ const server = http.createServer(async (req, res) => {
     if (site && /^\s*javascript:/i.test(site) && alerte(site)) {
       return res.end(gagne("lien"));
     }
-    return res.end(page("Niveau 3 — Le lien", `
-      <h2>Niveau 3 — Le lien</h2>
+    return res.end(page("Niveau 4 — Le lien", `
+      <h2>Niveau 4 — Le lien</h2>
       <p>Objectif : faire exécuter une <code>alert()</code> au clic sur ton site web. Tous les liens ne commencent pas par https…</p>
       <form method="get" action="/lien">
         <label>Ton site web <input name="site" size="50" placeholder="https://…"></label>
@@ -119,8 +119,8 @@ const server = http.createServer(async (req, res) => {
     if (message && /<input[\s>]/i.test(message)) {
       return res.end(gagne("html"));
     }
-    return res.end(page("Le HTML", `
-      <h2>Le HTML</h2>
+    return res.end(page("Niveau 1 — Le HTML", `
+      <h2>Niveau 1 — Le HTML</h2>
       <p>Objectif : faire apparaître un champ de texte supplémentaire dans ton message, avec une balise HTML.</p>
       <form method="get" action="/html">
         <label>Ton message <input name="message" size="50"></label>
@@ -135,8 +135,8 @@ const server = http.createServer(async (req, res) => {
     if (signature && alerte(signature) && /<\/textarea>/i.test(signature)) {
       return res.end(gagne("textarea"));
     }
-    return res.end(page("Le textarea", `
-      <h2>Le textarea</h2>
+    return res.end(page("Niveau 6 — Le textarea", `
+      <h2>Niveau 6 — Le textarea</h2>
       <p>Objectif : faire exécuter une <code>alert()</code>. Ta signature est rangée dans une zone de texte… à toi d'en sortir.</p>
       <form method="get" action="/textarea">
         <label>Ta signature <input name="signature" size="50"></label>
@@ -151,8 +151,8 @@ const server = http.createServer(async (req, res) => {
     if (avatar && alerte(avatar) && /"\s*onerror\s*=/i.test(avatar)) {
       return res.end(gagne("image"));
     }
-    return res.end(page("L'image", `
-      <h2>L'image</h2>
+    return res.end(page("Niveau 5 — L'image", `
+      <h2>Niveau 5 — L'image</h2>
       <p>Objectif : faire exécuter une <code>alert()</code> quand ton avatar ne charge pas.</p>
       <form method="get" action="/image">
         <label>Adresse de ton avatar <input name="avatar" size="50" placeholder="https://…/avatar.png"></label>
@@ -170,7 +170,7 @@ const server = http.createServer(async (req, res) => {
     return res.end(`<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <title>Recherche : ${q}</title></head><body>
 <h1>Mini140 — défis XSS</h1>
-<h2>Le titre</h2>
+<h2>Niveau 7 — Le titre</h2>
 <p>Objectif : faire exécuter une <code>alert()</code>. Le titre de cette page, dans l'onglet, répète ta recherche… à toi d'en sortir.</p>
 <form method="get" action="/titre">
   <label>Rechercher <input name="q" size="50"></label>
